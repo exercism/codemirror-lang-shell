@@ -1,6 +1,9 @@
-## Unreleased (Exercism fork)
+## 1.0.0
 
-Published as `@exercism/codemirror-lang-shell`.
+This is Exercism's first release of the package, published as
+`@exercism/codemirror-lang-shell`. It adds completion of the names declared in
+the file, snippets and more builtins, parses more of the Bash in Exercism's
+solutions, and exports `bash()` as an alias for `shell()`.
 
 ### New features
 
