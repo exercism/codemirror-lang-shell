@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-shell",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shell language support for the CodeMirror code editor",
   "keywords": [
     "editor",
@@ -51,7 +51,7 @@
   "homepage": "https://github.com/exercism/codemirror-lang-shell",
   "repository": {
     "type": "git",
-    "url": "https://github.com/exercism/codemirror-lang-shell"
+    "url": "git+https://github.com/exercism/codemirror-lang-shell.git"
   },
   "bugs": {
     "url": "https://github.com/exercism/codemirror-lang-shell/issues"
