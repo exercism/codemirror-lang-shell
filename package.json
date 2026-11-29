@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-shell",
-  "version": "0.6.0",
+  "version": "1.0.0",
   "description": "Shell language support for the CodeMirror code editor",
   "keywords": [
     "editor",
@@ -27,19 +27,13 @@
   "sideEffects": false,
   "files": [
     "dist",
-    "src"
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "rm -rf dist && lezer-generator src/shell.grammar -o src/parser.js && lezer-generator src/csh.grammar -o src/csh-parser.js && lezer-generator src/fish.grammar -o src/fish-parser.js && cm-buildhelper src/shell.ts",
     "build-debug": "lezer-generator src/shell.grammar --names -o src/parser.js && lezer-generator src/csh.grammar --names -o src/csh-parser.js && lezer-generator src/fish.grammar --names -o src/fish-parser.js && cm-buildhelper src/shell.ts",
     "prepare": "npm run build",
-    "test": "npm run build && node --test \"test/*.test.ts\"",
-    "measure": "npm run build && node ../lezer-survey/src/cli.ts measure --group parent",
-    "fuzz": "npm run build && node ../lezer-survey/src/cli.ts fuzz",
-    "clean": "node ../lezer-survey/src/cli.ts clean ../shell-corpus --oracle \"$PWD/tools/shell-oracle.sh {}\" --reject \"syntax error|unexpected|unmatched|parse error\" --jobs 8",
-    "gaps": "npm run build && node ../lezer-survey/src/cli.ts gaps --group parent",
-    "corpus:csh": "npm run build && node ../lezer-survey/src/cli.ts measure --group parent --parser dist/index.js#cshParser --ext .csh,.tcsh,.sh",
-    "corpus:fish": "npm run build && node ../lezer-survey/src/cli.ts measure --group parent --parser dist/index.js#fishParser --ext .fish,.sh"
+    "test": "npm run build && node --test \"test/*.test.ts\""
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.0.0",
@@ -58,5 +52,11 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/exercism/codemirror-lang-shell"
+  },
+  "bugs": {
+    "url": "https://github.com/exercism/codemirror-lang-shell/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
