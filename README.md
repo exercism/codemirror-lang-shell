@@ -11,6 +11,25 @@ longer list of builtins and common commands. It reads the names after `local`,
 a few more forms found in Exercism's Bash solutions. It also exports `bash()`,
 an alias for `shell()`.
 
+## Install
+
+```
+npm install @exercism/codemirror-lang-shell
+```
+
+Exercism's Bash editor calls `bash()`:
+
+```javascript
+import {EditorView, basicSetup} from "codemirror"
+import {bash} from "@exercism/codemirror-lang-shell"
+
+new EditorView({
+  parent: document.body,
+  doc: `echo "Hello, World!"\n`,
+  extensions: [basicSetup, bash()]
+})
+```
+
 The rest of this README is upstream's.
 
 ## @codincod/codemirror-lang-shell
@@ -88,8 +107,6 @@ subscript, `${people[i].name}`, comes with them.
 Measured against 19354 scripts published on GitHub, one per repository, sifted
 for the Python, Perl and Ruby that a `.sh` extension also names and then for
 what no shell will parse, 97.16% parse with no error node.
-`tools/shell-oracle.sh` is that second sieve: `bash -n`, `zsh -n` and `sh -n`
-in turn, and a file kept where any of the three reads it.
 
 Against 754 small task scripts from a public code-sample site the figure is 93.50%, and every
 zsh-labelled file among them is clean. Of the 49 that are not, most are not
@@ -260,14 +277,10 @@ into backticks; `shellLanguage.parser` is the one an editor runs.
 `cshLanguage`, `cshCompletion` and `cshParser` are the same three things for
 the C shell, and `fishLanguage`, `fishCompletion` and `fishParser` for fish.
 
-## Testing it on your own code
+## Building and testing
 
 ```
-npm run corpus -- path/to/your/scripts
-npm run corpus:csh -- path/to/your/csh/scripts
-npm run corpus:fish -- path/to/your/fish/scripts
+npm install   # installs the dependencies and builds the package into dist/
+npm run build # generates the three parsers and builds the package again
+npm test      # builds, then runs the tests
 ```
-
-It prints the files that failed, the first line of each that did, and the
-proportion that came out clean. The corpus itself is not included, because the licence of the task scripts
-does not allow redistribution under this one.
