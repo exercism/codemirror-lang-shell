@@ -1,40 +1,6 @@
 # @exercism/codemirror-lang-shell
 
-This is Exercism's fork of
-[@codincod/codemirror-lang-shell](https://codeberg.org/reeven/codemirror-lang-shell),
-written by CodinCod. Exercism uses it for Bash in the editor on
-[exercism.org](https://exercism.org). Our changes are on the `main` branch.
-
-The fork adds completion for the names declared in the file, snippets, and a
-longer list of builtins and common commands. It reads the names after `local`,
-`declare` and `export` as definitions, folds an `if` from its `then`, and parses
-a few more forms found in Exercism's Bash solutions. It also exports `bash()`,
-an alias for `shell()`.
-
-## Install
-
-```
-npm install @exercism/codemirror-lang-shell
-```
-
-Exercism's Bash editor calls `bash()`:
-
-```javascript
-import {EditorView, basicSetup} from "codemirror"
-import {bash} from "@exercism/codemirror-lang-shell"
-
-new EditorView({
-  parent: document.body,
-  doc: `echo "Hello, World!"\n`,
-  extensions: [basicSetup, bash()]
-})
-```
-
-The rest of this README is upstream's.
-
-## @codincod/codemirror-lang-shell
-
-[ [**CHANGELOG**](https://codeberg.org/reeven/codemirror-lang-shell/src/branch/master/CHANGELOG.md) ]
+[ [**CHANGELOG**](CHANGELOG.md) ]
 
 This package implements shell language support for the
 [CodeMirror](https://codemirror.net/) code editor, using a
@@ -48,11 +14,15 @@ wrong in both directions. `echo a=b` comes out as an assignment. The `done` in
 `while true; do echo done; done` comes out as a keyword, when it is the word
 the loop prints.
 
-Written in part for [CodinCod](https://codincod.com/), a competitive coding
-platform, where it colours the editor people solve puzzles in.
+Exercism uses this package in the Bash editor on [exercism.org](https://exercism.org).
 
-This code is released under an
-[MIT license](https://codeberg.org/reeven/codemirror-lang-shell/src/branch/master/LICENSE).
+This code is released under an [MIT license](LICENSE).
+
+## Install
+
+```
+npm install @exercism/codemirror-lang-shell
+```
 
 ## Usage
 
@@ -82,6 +52,8 @@ shell({shell: "fish"})   // or "csh", or "tcsh"
 answers with the `LRLanguage` for a name if you are assembling the extensions
 yourself.
 
+`bash()` is an alias for `shell()`. Exercism's Bash editor calls `bash()`.
+
 ## Coverage
 
 The shell command language of IEEE 1003.1, with the bash extensions that are
@@ -97,6 +69,8 @@ parentheses, the short forms that drop the `do` and the `then`, and the
 qualifier in `*.txt(D)`. Somebody reading a shell script does not always know
 which shell wrote it, and reading more than one shell writes costs an editor
 nothing.
+
+The grammar also reads a few more forms found in Exercism's Bash solutions.
 
 ksh93's compound types are read too. `typeset -T Point_t=( ... )` puts commands
 where an array puts words, and which of the two a `=(` opens is decided by
@@ -259,10 +233,12 @@ pattern or a replacement.
 Syntax highlighting, folding for groups, subshells, loop bodies, `case`
 statements and command substitutions, indentation that knows `fi`, `done`,
 `esac`, `}` and `;;` close what came before them, and completion for the
-reserved words, the shell builtins and the variables the shell sets.
+reserved words, the shell builtins and the variables the shell sets. An `if`
+folds from its `then`. The grammar reads the names after `local`, `declare`
+and `export` as definitions.
 
-In this fork, completion also offers snippets, common commands, and the names
-declared in the file. Functions are offered everywhere. A variable set with
+Completion also offers snippets, a long list of builtins and common commands,
+and the names declared in the file. Functions are offered everywhere. A variable set with
 `local` or `declare` inside a function is offered only inside that function,
 and any other variable everywhere. After `$` and `${` only variables and the
 positional parameters are offered, and inside `(( ))` and `$(( ))` only
@@ -284,3 +260,8 @@ npm install   # installs the dependencies and builds the package into dist/
 npm run build # regenerates the three parsers, then rebuilds the package
 npm test      # builds the package, then runs the tests
 ```
+
+## Contributing
+
+Please read about how to [contribute to Exercism](https://exercism.org/docs/building).
+Be sure to read the Exercism [Code of Conduct](https://exercism.org/docs/using/legal/code-of-conduct).
